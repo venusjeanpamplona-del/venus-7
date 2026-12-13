@@ -3,101 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Venus | DHT11 Monitoring</title>
+  <title>Venus - Activity 7 Monitoring System</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="page">
+  <header class="topbar">
+    <div>
+      <h1>VENUS <span>MONITORING</span></h1>
+      <p>Venus Jean Pamplona | Activity 7</p>
+    </div>
+    <div class="connection">
+      <span id="connectionDot"></span>
+      <span id="connectionText">Connecting...</span>
+    </div>
+  </header>
 
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-name">Venus Jean Pamplona</div>
-        <div class="brand-sub">DHT11 REALTIME MONITOR</div>
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">ENVIRONMENT MONITORING SYSTEM</p>
+        <h2>Dashboard Overview</h2>
+        <p>Real-time temperature, humidity, and motion monitoring.</p>
       </div>
-
-      <div class="status" id="firebaseStatus">
-        <span class="status-dot"></span>
-        <span id="statusText">CONNECTING</span>
-      </div>
-    </header>
-
-    <section class="current-section">
-      <div class="sensor-card">
-        <div class="sensor-label">TEMPERATURE</div>
-        <div id="currentTemperature" class="sensor-value">-- °C</div>
-        <div class="sensor-description">DHT11 temperature reading</div>
-      </div>
-
-      <div class="sensor-card">
-        <div class="sensor-label">HUMIDITY</div>
-        <div id="currentHumidity" class="sensor-value">-- %</div>
-        <div class="sensor-description">DHT11 humidity reading</div>
+      <div class="clock">
+        <span id="currentDate">--</span>
+        <strong id="currentTime">--:--:--</strong>
       </div>
     </section>
 
-    <section class="relay-section">
-      <div class="relay-card">
-        <div>
-          <div class="sensor-label">RELAY CONTROL 01</div>
-          <h2>Relay 1</h2>
-          <p class="sensor-description">GPIO 26</p>
+    <section class="sensor-grid">
+      <article class="sensor-card temperature">
+        <div class="card-heading">
+          <span class="sensor-icon">🌡️</span>
+          <span class="card-label">TEMPERATURE</span>
         </div>
-        <div class="relay-bottom">
-          <span id="relay1Status" class="relay-state">OFF</span>
-          <button id="relay1Button" class="relay-button" type="button">TURN ON</button>
+        <div class="sensor-reading">
+          <strong id="temperatureValue">--</strong>
+          <span>°C</span>
         </div>
-      </div>
+        <p id="temperatureStatus">Waiting for sensor data...</p>
+      </article>
 
-      <div class="relay-card">
-        <div>
-          <div class="sensor-label">RELAY CONTROL 02</div>
-          <h2>Relay 2</h2>
-          <p class="sensor-description">GPIO 27</p>
+      <article class="sensor-card humidity">
+        <div class="card-heading">
+          <span class="sensor-icon">💧</span>
+          <span class="card-label">HUMIDITY</span>
         </div>
-        <div class="relay-bottom">
-          <span id="relay2Status" class="relay-state">OFF</span>
-          <button id="relay2Button" class="relay-button" type="button">TURN ON</button>
+        <div class="sensor-reading">
+          <strong id="humidityValue">--</strong>
+          <span>%</span>
         </div>
-      </div>
+        <p id="humidityStatus">Waiting for sensor data...</p>
+      </article>
     </section>
 
-    <section class="card">
-      <div class="section-header">
+    <section class="section">
+      <div class="section-heading">
         <div>
-          <div class="eyebrow">SENSOR DATA</div>
+          <p class="eyebrow">MOTION DETECTION</p>
+          <h2>PIR Sensor</h2>
+        </div>
+        <span class="live-label">LIVE STATUS</span>
+      </div>
+
+      <article class="motion-card" id="motionCard">
+        <div class="motion-symbol" id="motionSymbol">◉</div>
+        <div class="motion-info">
+          <h3 id="motionValue">NO MOTION</h3>
+          <p id="motionDescription">The area is currently clear.</p>
+        </div>
+        <div class="motion-indicator" id="motionIndicator"></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AUTOMATIC LIGHTING</p>
+          <h2>LED Controls</h2>
+          <p class="section-description">
+            Both LEDs automatically turn ON when the PIR sensor detects motion.
+          </p>
+        </div>
+      </div>
+
+      <div class="led-grid">
+        <article class="led-card">
+          <div class="led-top">
+            <div>
+              <span class="card-label">LIGHT 01</span>
+              <h3>LED 1</h3>
+            </div>
+            <div class="led-bulb" id="led1Bulb">●</div>
+          </div>
+          <p class="led-status" id="led1Status">OFF</p>
+          <div class="led-buttons">
+            <button class="led-on" id="led1On">TURN ON</button>
+            <button class="led-off" id="led1Off">TURN OFF</button>
+          </div>
+        </article>
+
+        <article class="led-card">
+          <div class="led-top">
+            <div>
+              <span class="card-label">LIGHT 02</span>
+              <h3>LED 2</h3>
+            </div>
+            <div class="led-bulb" id="led2Bulb">●</div>
+          </div>
+          <p class="led-status" id="led2Status">OFF</p>
+          <div class="led-buttons">
+            <button class="led-on" id="led2On">TURN ON</button>
+            <button class="led-off" id="led2Off">TURN OFF</button>
+          </div>
+        </article>
+      </div>
+      <p class="note">
+        Manual controls are also available. Motion detection will automatically
+        turn both LEDs ON.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE SENSOR READINGS</p>
           <h2>Sensor Graph</h2>
         </div>
-        <select id="graphDate">
-          <option value="">Select Date</option>
-        </select>
+        <span class="live-label">REAL TIME</span>
       </div>
-
-      <div class="chart-container">
+      <div class="panel chart-panel">
         <canvas id="sensorChart"></canvas>
       </div>
     </section>
 
-    <section class="card">
-      <div class="history-header">
+    <section class="section">
+      <div class="section-heading history-heading">
         <div>
-          <div class="eyebrow">DATABASE RECORDS</div>
-          <h2>Sensor History</h2>
+          <p class="eyebrow">RECORDED SENSOR DATA</p>
+          <h2>History</h2>
         </div>
-        <button id="toggleHistory" class="action-button" type="button">
-          SHOW HISTORY
-        </button>
+        <button class="secondary-button" id="toggleHistory">SHOW HISTORY</button>
       </div>
 
-      <div id="historyContent" class="hidden">
+      <div class="panel history-panel hidden" id="historyContent">
         <div class="history-controls">
-          <label for="historyDate">SELECT DATE</label>
-          <select id="historyDate">
-            <option value="">Select Date</option>
-          </select>
+          <label for="historyDate">Select date</label>
+          <input type="date" id="historyDate">
           <span id="recordCount">0 records</span>
         </div>
 
-        <div class="table-wrapper">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
@@ -108,7 +165,7 @@
             </thead>
             <tbody id="historyTableBody">
               <tr>
-                <td colspan="3" class="empty">No sensor data available.</td>
+                <td colspan="3">No records available.</td>
               </tr>
             </tbody>
           </table>
@@ -116,19 +173,21 @@
       </div>
     </section>
 
-    <section class="wifi-section">
-      <div class="eyebrow">DEVICE SETTINGS</div>
-      <h2>WiFi Manager</h2>
-      <p>Change the WiFi network connected to the Venus ESP32 monitor.</p>
-      <a href="/change-wifi" class="wifi-button">CHANGE WIFI</a>
+    <section class="section wifi-section">
+      <div>
+        <p class="eyebrow">DEVICE CONFIGURATION</p>
+        <h2>Wi-Fi Manager</h2>
+        <p>Configure the ESP32 Wi-Fi connection.</p>
+      </div>
+      <a href="wifi.html" class="secondary-button">OPEN WI-FI SETTINGS</a>
     </section>
 
     <footer>
-      DHT11 MONITOR • ESP32 + FIREBASE • VENUS
+      <p>VENUS JEAN PAMPLONA · ACTIVITY 7</p>
+      <span>ESP32 Environment Monitoring System</span>
     </footer>
-  </div>
+  </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

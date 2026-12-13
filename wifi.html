@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venus Wi-Fi Manager</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #080b16;
+      color: #f5f7ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px;
+      background: #101527;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .eyebrow {
+      color: #5ee7ff;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #8f98b3;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      color: #8f98b3;
+      font-size: 12px;
+      margin: 15px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      background: #151b31;
+      color: #f5f7ff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #5ee7ff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #5ee7ff;
+      color: #080b16;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    a {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: #5ee7ff;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .info {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(119,116,255,.1);
+      color: #a9a7ff;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">VENUS JEAN PAMPLONA</div>
+    <h1>Wi-Fi Manager</h1>
+    <p>Enter your home Wi-Fi credentials to connect your ESP32 to the network.</p>
+
+    <form action="/save" method="POST">
+      <label for="ssid">Wi-Fi Network Name (SSID)</label>
+      <input
+        type="text"
+        id="ssid"
+        name="ssid"
+        placeholder="Enter Wi-Fi name"
+        required
+      >
+
+      <label for="password">Wi-Fi Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter Wi-Fi password"
+      >
+
+      <button type="submit">SAVE AND CONNECT</button>
+    </form>
+
+    <div class="info">
+      After saving, the ESP32 will restart and connect to your selected
+      Wi-Fi network. Open the new IP address shown in the Serial Monitor.
+    </div>
+
+    <a href="/">BACK TO DASHBOARD</a>
+  </main>
+</body>
+</html>
